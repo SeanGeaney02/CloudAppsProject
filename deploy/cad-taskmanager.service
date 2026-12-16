@@ -1,0 +1,14 @@
+[Unit]
+Description=CAD Task Manager Node API
+After=network.target
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/cad-taskmanager
+EnvironmentFile=/etc/cad-taskmanager.env
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target
