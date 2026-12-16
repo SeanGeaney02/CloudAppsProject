@@ -34,6 +34,11 @@ jobs:
     runs-on: [self-hosted, Linux, X64]
 
     steps:
+      - name: Checkout application code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - name: Deploy Task Manager
         run: |
-          sudo /usr/local/bin/deploy-cad-taskmanager
+          sudo /usr/local/bin/deploy-cad-taskmanager "$GITHUB_WORKSPACE"
